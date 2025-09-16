@@ -218,16 +218,30 @@ def create_production_stages_chart(df):
         if column_name in df.columns:
             stage_contributions[stage_name] = df[column_name].mean()
     
+    values = list(stage_contributions.values())
     fig = px.bar(
         x=list(stage_contributions.keys()),
-        y=list(stage_contributions.values()),
+        y=values,
         title='Average Environmental Impact by Production Stage',
-        labels={'x': 'Production Stage', 'y': 'Average Emissions (kg CO₂eq)'},
-        color=list(stage_contributions.values()),
-        color_continuous_scale='Reds'
+        labels={'x': 'Production Stage', 'y': ''},
+        color=values,
+        color_continuous_scale='Reds',
+        text=values
     )
     
-    fig.update_layout(height=400, xaxis_tickangle=-45)
+    fig.update_traces(
+        texttemplate='%{text:.2f}',
+        textposition='outside',
+        cliponaxis=False
+    )
+    
+    fig.update_layout(
+        height=400,
+        xaxis_tickangle=-45,
+        yaxis_showticklabels=False,
+        yaxis_title=None,
+        yaxis_gridcolor='rgba(0,0,0,0)'
+    )
     return fig
 
 def get_recommendations(df, preferences):
